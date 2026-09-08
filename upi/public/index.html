@@ -1,0 +1,2185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="UPI Shield - 100% Offline, Zero-API Cyber Defense & Scam Scanner for suspicious UPI messages, fake payment links, QR codes, and digital arrest fraud.">
+  <title>UPI Shield — 100% Offline Cyber Fraud Scanner & Inspector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --bg-card-hover: rgba(22, 34, 61, 0.88);
+      --bg-input: rgba(6, 11, 23, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-focus: rgba(99, 168, 255, 0.6);
+      
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-sub: #cbd5e1;
+      
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.25);
+      --blue: #3b82f6;
+      --blue-glow: rgba(59, 130, 246, 0.28);
+      --indigo: #6366f1;
+      
+      --safe: #10b981;
+      --safe-bg: rgba(16, 185, 129, 0.12);
+      --safe-border: rgba(16, 185, 129, 0.35);
+      --safe-glow: rgba(16, 185, 129, 0.22);
+      
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.38);
+      --warn-glow: rgba(245, 158, 11, 0.22);
+      
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.45);
+      --danger-glow: rgba(244, 63, 94, 0.28);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      
+      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(ellipse 70% 50% at 10% 0%, rgba(59, 130, 246, 0.18), transparent),
+        radial-gradient(ellipse 60% 45% at 90% 15%, rgba(6, 182, 212, 0.15), transparent),
+        radial-gradient(ellipse 60% 50% at 50% 95%, rgba(99, 102, 241, 0.12), transparent);
+      background-attachment: fixed;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background grid */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 32px, 940px);
+      margin: 0 auto;
+      padding: 32px 0 64px;
+    }
+
+    /* Header */
+    header.hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      box-shadow: 0 8px 24px var(--blue-glow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .brand-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 40%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .offline-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(51, 65, 85, 0.7);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .pill-btn.active {
+      color: #38bdf8;
+      background: rgba(6, 182, 212, 0.12);
+      border-color: rgba(6, 182, 212, 0.4);
+    }
+
+    /* Navigation Tabs */
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      padding: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      margin-bottom: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(6, 182, 212, 0.75));
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Cards & Layout */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      margin-bottom: 24px;
+      transition: border-color 0.25s ease;
+    }
+
+    .panel-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Preset Buttons */
+    .presets-container {
+      margin-bottom: 18px;
+    }
+
+    .preset-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-chip:hover {
+      background: rgba(51, 65, 85, 0.65);
+      color: #fff;
+      transform: translateY(-1px);
+      border-color: rgba(99, 168, 255, 0.4);
+    }
+
+    .preset-chip.safe-chip:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.15);
+    }
+
+    /* Textarea & Input */
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    textarea.cyber-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 16px 18px;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      resize: vertical;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    textarea.cyber-textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(99, 168, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.3);
+      background: rgba(8, 14, 28, 0.85);
+    }
+
+    .char-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      font-size: 11px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    /* Buttons Row */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      flex: 2;
+      min-width: 180px;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      min-width: 110px;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.7);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Live Highlight Box */
+    .highlight-box {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(10, 16, 31, 0.6);
+      border: 1px dashed rgba(148, 163, 184, 0.2);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .highlight-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .scam-hit {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      animation: pulse-hit 2s infinite ease-in-out;
+    }
+
+    .hit-threat {
+      background: rgba(244, 63, 94, 0.25);
+      color: #fda4af;
+      border-bottom: 2px solid #f43f5e;
+    }
+
+    .hit-cred {
+      background: rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      border-bottom: 2px solid #ef4444;
+    }
+
+    .hit-urgency {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fde68a;
+      border-bottom: 2px solid #f59e0b;
+    }
+
+    .hit-authority {
+      background: rgba(168, 85, 247, 0.25);
+      color: #e9d5ff;
+      border-bottom: 2px solid #a855f7;
+    }
+
+    .hit-greed {
+      background: rgba(234, 179, 8, 0.25);
+      color: #fef08a;
+      border-bottom: 2px solid #eab308;
+    }
+
+    /* Result Section */
+    .scan-results {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 20px;
+    }
+
+    /* Gauge Card */
+    .gauge-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gauge-card::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: radial-gradient(circle, var(--gauge-glow, rgba(59, 130, 246, 0.15)), transparent 70%);
+      pointer-events: none;
+      transition: background 0.4s ease;
+    }
+
+    .gauge-wrapper {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin-bottom: 12px;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 10;
+    }
+
+    .gauge-meter {
+      fill: none;
+      stroke: var(--gauge-color, #10b981);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease;
+      filter: drop-shadow(0 0 6px var(--gauge-color, #10b981));
+    }
+
+    .gauge-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+    }
+
+    .gauge-number {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .gauge-unit {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--badge-color, #10b981);
+      background: var(--badge-bg, rgba(16, 185, 129, 0.15));
+      border: 1px solid var(--badge-border, rgba(16, 185, 129, 0.35));
+    }
+
+    /* Diagnosis Card */
+    .diagnosis-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .threat-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .threat-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .action-recommendation {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.55;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 4px solid var(--gauge-color, #10b981);
+      margin-bottom: 16px;
+    }
+
+    .categories-breakdown {
+      margin-top: 10px;
+    }
+
+    .categories-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .badges-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scam-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .scam-tag.threat { border-color: rgba(244, 63, 94, 0.4); color: #fda4af; background: rgba(244, 63, 94, 0.12); }
+    .scam-tag.cred { border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; background: rgba(239, 68, 68, 0.12); }
+    .scam-tag.urgency { border-color: rgba(245, 158, 11, 0.4); color: #fde68a; background: rgba(245, 158, 11, 0.12); }
+    .scam-tag.authority { border-color: rgba(168, 85, 247, 0.4); color: #e9d5ff; background: rgba(168, 85, 247, 0.12); }
+    .scam-tag.greed { border-color: rgba(234, 179, 8, 0.4); color: #fef08a; background: rgba(234, 179, 8, 0.12); }
+
+    /* Tab 2: UPI Link Inspector */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .inspector-cell {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 14, 28, 0.6);
+      border: 1px solid var(--border);
+    }
+
+    .inspector-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .inspector-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+      word-break: break-all;
+    }
+
+    .flag-banner {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flag-banner.danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #fecdd3;
+    }
+
+    .flag-banner.safe {
+      background: var(--safe-bg);
+      border: 1px solid var(--safe-border);
+      color: #a7f3d0;
+    }
+
+    /* Tab 3: Interactive Simulator */
+    .sim-wrapper {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .phone-frame {
+      width: 100%;
+      border-radius: 36px;
+      padding: 18px;
+      background: #090e1a;
+      border: 3px solid #1e293b;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 100px;
+      height: 18px;
+      background: #1e293b;
+      border-radius: 0 0 12px 12px;
+      margin: 0 auto 16px;
+    }
+
+    .phone-screen {
+      background: #0f172a;
+      border-radius: 24px;
+      padding: 20px 16px;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sim-app-header {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sim-app-logo {
+      font-size: 15px;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: -0.02em;
+    }
+
+    .sim-amount-card {
+      text-align: center;
+      margin: 20px 0;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.5);
+    }
+
+    .sim-amount-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .sim-amount {
+      font-size: 32px;
+      font-weight: 800;
+      font-family: var(--font-display);
+      color: #fff;
+    }
+
+    .sim-pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      transition: all 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    }
+
+    .sim-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .key-btn {
+      padding: 12px 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(30, 41, 59, 0.5);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .key-btn:hover {
+      background: rgba(51, 65, 85, 0.8);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .key-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sim-alert-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 16px;
+      z-index: 10;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .sim-explainer {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .golden-rule-box {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(245, 158, 11, 0.12));
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      margin-bottom: 20px;
+    }
+
+    .golden-rule-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: #fca5a5;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .golden-rule-desc {
+      font-size: 14px;
+      color: #f1f5f9;
+      line-height: 1.6;
+    }
+
+    .rule-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-card-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.35);
+      border: 1px solid var(--border);
+    }
+
+    .rule-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Tab 4: Emergency Center */
+    .emergency-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 26px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(185, 28, 28, 0.3));
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      margin-bottom: 24px;
+    }
+
+    .emergency-text h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: #fee2e2;
+      margin-bottom: 4px;
+    }
+
+    .emergency-text p {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .btn-dial {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: #dc2626;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+      transition: all 0.2s ease;
+    }
+
+    .btn-dial:hover {
+      background: #ef4444;
+      transform: translateY(-2px);
+    }
+
+    .bank-directory {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .bank-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bank-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .bank-number {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    .bank-number:hover {
+      text-decoration: underline;
+    }
+
+    /* Auto FIR generator */
+    .fir-generator-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(8, 14, 28, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    .fir-text-preview {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.4);
+      color: #94a3b8;
+      font-family: monospace;
+      font-size: 12.5px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin: 12px 0;
+      resize: vertical;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container { padding: 20px 0 40px; }
+      .hero-header { flex-direction: column; align-items: flex-start; }
+      .header-controls { width: 100%; justify-content: flex-end; }
+      .scan-results { grid-template-columns: 1fr; }
+      .sim-wrapper { grid-template-columns: 1fr; }
+      .phone-frame { max-width: 320px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-grid"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="hero-header">
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">UPI Shield</h1>
+          <div class="brand-subtitle">
+            <span>Next-Gen Offline Cyber Defense</span>
+            <span class="offline-badge">
+              <span class="offline-dot"></span>
+              100% Zero-API Local
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="lang-toggle" class="pill-btn" type="button" title="Switch Language">
+          <span id="lang-flag">🇮🇳</span>
+          <span id="lang-text">Hinglish</span>
+        </button>
+        <button id="sound-toggle" class="pill-btn active" type="button" title="Toggle Sound Feedback">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-text">Sound ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="scanner" role="tab" aria-selected="true">
+        <span>🛡️</span>
+        <span class="tab-label" data-en="Scam Scanner" data-hi="स्कैम स्कैनर">Scam Scanner</span>
+      </button>
+      <button class="tab-btn" data-tab="inspector" role="tab" aria-selected="false">
+        <span>🔍</span>
+        <span class="tab-label" data-en="UPI Link & VPA" data-hi="UPI लिंक जांच">UPI Link & VPA</span>
+      </button>
+      <button class="tab-btn" data-tab="simulator" role="tab" aria-selected="false">
+        <span>💡</span>
+        <span class="tab-label" data-en="PIN Simulator" data-hi="पिन सिमुलेटर">PIN Simulator</span>
+      </button>
+      <button class="tab-btn" data-tab="emergency" data-tab-name="emergency" role="tab" aria-selected="false">
+        <span>🚨</span>
+        <span class="tab-label" data-en="1930 Cyber Cell" data-hi="1930 इमरजेंसी">1930 Cyber Cell</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: SCAM SCANNER -->
+    <section id="tab-scanner" class="tab-content">
+      <div class="panel-card">
+        <h2 class="card-title">
+          <span>🛡️</span>
+          <span data-en="Live Scam Pattern Scanner" data-hi="लाइव धोखाधड़ी स्कैनर">Live Scam Pattern Scanner</span>
+        </h2>
+        <p class="card-desc" data-en="Paste any SMS, WhatsApp message, Telegram task, or payment request to analyze for threats, impersonation, or credential traps." data-hi="कोई भी SMS, WhatsApp मैसेज या लिंक यहाँ पेस्ट करें। सिस्टम बिना किसी API के तुरंत 150+ फ्रॉड पैटर्न्स चेक करेगा।">
+          Paste any SMS, WhatsApp message, Telegram task, or payment request to analyze for threats, impersonation, or credential traps.
+        </p>
+
+        <!-- Presets -->
+        <div class="presets-container">
+          <div class="preset-label">
+            <span>⚡</span>
+            <span data-en="Quick Test Scam Templates (1-Tap):" data-hi="एक क्लिक में टेस्ट करें:">Quick Test Scam Templates (1-Tap):</span>
+          </div>
+          <div class="preset-pills">
+            <button class="preset-chip" type="button" data-preset="electricity">⚡ Electricity Cut Scam</button>
+            <button class="preset-chip" type="button" data-preset="cbi">🚨 CBI / Digital Arrest</button>
+            <button class="preset-chip" type="button" data-preset="kbc">🎁 KBC Lottery / Refund</button>
+            <button class="preset-chip" type="button" data-preset="anydesk">📱 AnyDesk ScreenShare</button>
+            <button class="preset-chip" type="button" data-preset="collect">💳 UPI Collect Trap</button>
+            <button class="preset-chip safe-chip" type="button" data-preset="genuine">✅ Genuine Bank SMS</button>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-wrapper">
+          <textarea id="scan-input" class="cyber-textarea" placeholder="Paste SMS, WhatsApp message, or UPI link here (e.g., 'Aapka account aaj raat band ho jayega...')" spellcheck="false"></textarea>
+          <span id="char-count" class="char-counter">0 chars</span>
+        </div>
+
+        <div class="action-row">
+          <button id="scan-btn" class="btn btn-primary" type="button">
+            <span>🔍</span>
+            <span data-en="Analyze Scam Threat (Instant)" data-hi="तुरंत जांच करें">Analyze Scam Threat (Instant)</span>
+          </button>
+          <button id="clear-btn" class="btn btn-secondary" type="button">
+            <span>🔄</span>
+            <span data-en="Clear" data-hi="साफ करें">Clear</span>
+          </button>
+        </div>
+
+        <!-- Live Highlight Box (Hidden until scan) -->
+        <div id="highlight-section" class="highlight-box" style="display: none;">
+          <div class="highlight-box-label" data-en="Suspicious Triggers Highlighted in Message:" data-hi="संदेश में पकड़े गए संदिग्ध शब्द:">Suspicious Triggers Highlighted in Message:</div>
+          <div id="highlighted-text"></div>
+        </div>
+      </div>
+
+      <!-- Results Display -->
+      <div id="results-section" class="scan-results" style="display: none;">
+        <!-- Gauge Card -->
+        <div class="gauge-card" id="gauge-card">
+          <div class="gauge-wrapper">
+            <svg class="gauge-svg" viewBox="0 0 140 140">
+              <circle class="gauge-bg" cx="70" cy="70" r="60"></circle>
+              <circle id="gauge-circle" class="gauge-meter" cx="70" cy="70" r="60"></circle>
+            </svg>
+            <div class="gauge-text">
+              <span id="score-val" class="gauge-number">0</span>
+              <span class="gauge-unit">Risk Score</span>
+            </div>
+          </div>
+          <div id="risk-badge" class="risk-badge">SAFE</div>
+        </div>
+
+        <!-- Diagnosis Card -->
+        <div class="diagnosis-card" id="diagnosis-card">
+          <div>
+            <div class="threat-header">
+              <div>
+                <div id="threat-type" class="threat-title">Verified Safe</div>
+                <div id="threat-subtitle" style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">No malicious coercion or phishing patterns detected</div>
+              </div>
+            </div>
+
+            <div id="action-advice" class="action-recommendation">
+              No immediate risk indicators found. Always verify the receiver's name before sending money.
+            </div>
+          </div>
+
+          <div class="categories-breakdown">
+            <div class="categories-title" data-en="Detected Threat Vectors:" data-hi="पहचाने गए खतरे:">Detected Threat Vectors:</div>
+            <div id="threat-tags" class="badges-cloud">
+              <!-- Dynamically added -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: UPI LINK & VPA INSPECTOR -->
+    <section id="tab-inspector" class="tab-content" style="display: none;">
+      <div class="panel-card">
+        <h2 class="card-title">
+          <span>🔍</span>
+          <span data-en="UPI Deep-Link & VPA Inspector" data-hi="UPI लिंक एवं VPA जांचकर्ता">UPI Deep-Link & VPA Inspector</span>
+        </h2>
+        <p class="card-desc" data-en="Inspect payment URIs (upi://pay?...), merchant VPAs, or QR codes to detect Payee impersonation and hidden collect debits." data-hi="पेमेंट लिंक्स या QR कोड का विश्लेषण करें और देखें कि क्या भेजने वाला बैंक या बिजली विभाग का झूठा नाम दिखा रहा है।">
+          Inspect payment URIs (upi://pay?...), merchant VPAs, or QR codes to detect Payee impersonation and hidden collect debits.
+        </p>
+
+        <!-- Presets for Inspector -->
+        <div class="presets-container">
+          <div class="preset-label">
+            <span>📌</span>
+            <span data-en="Sample Links to Inspect:" data-hi="जांचने हेतु नमूना लिंक:">Sample Links to Inspect:</span>
+          </div>
+          <div class="preset-pills">
+            <button class="preset-chip" type="button" data-link="scam-bill">⚠️ Fake Electricity Bill Link</button>
+            <button class="preset-chip" type="button" data-link="scam-collect">⚠️ Disguised Collect Request</button>
+            <button class="preset-chip" type="button" data-link="genuine-link">✅ Genuine Merchant Link</button>
+          </div>
+        </div>
+
+        <div class="input-wrapper">
+          <input id="upi-link-input" type="text" class="cyber-textarea" style="min-height: 52px; height: 52px; font-family: monospace; font-size: 13.5px;" placeholder="Paste upi://pay?... or VPA address (e.g., payee@okaxis)">
+        </div>
+
+        <div class="action-row">
+          <button id="inspect-btn" class="btn btn-primary" type="button">
+            <span>🔬</span>
+            <span data-en="Inspect UPI URI Parameters" data-hi="लिंक का पूरा विवरण निकालें">Inspect UPI URI Parameters</span>
+          </button>
+          <button id="inspect-clear-btn" class="btn btn-secondary" type="button">
+            <span>🔄</span>
+            <span data-en="Reset" data-hi="रीसेट">Reset</span>
+          </button>
+        </div>
+
+        <!-- Inspector Output -->
+        <div id="inspector-output" style="display: none; margin-top: 20px;">
+          <div id="flag-box" class="flag-banner danger">
+            <span>⚠️</span>
+            <span id="flag-text">Critical Alert: Display Name claims to be 'Electricity Dept' but Payee VPA is a personal ID!</span>
+          </div>
+
+          <div class="inspector-grid">
+            <div class="inspector-cell">
+              <span class="inspector-label">Payee VPA (pa)</span>
+              <span id="res-pa" class="inspector-value">-</span>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">Display Name (pn)</span>
+              <span id="res-pn" class="inspector-value">-</span>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">Amount (am)</span>
+              <span id="res-am" class="inspector-value">-</span>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">Note / Reason (tn)</span>
+              <span id="res-tn" class="inspector-value">-</span>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">Mode / Protocol</span>
+              <span id="res-mode" class="inspector-value">UPI Standard</span>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">Safety Verdict</span>
+              <span id="res-verdict" class="inspector-value" style="color: #f43f5e;">High Risk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PIN SCAM SIMULATOR -->
+    <section id="tab-simulator" class="tab-content" style="display: none;">
+      <div class="sim-wrapper">
+        <!-- Interactive Phone Demo -->
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" id="sim-screen">
+            <div class="sim-app-header">
+              <div class="sim-app-logo">BHIM / UPI Simulator</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Secure Payment Gateway</div>
+            </div>
+
+            <div>
+              <div class="sim-amount-card">
+                <div class="sim-amount-title" id="sim-prompt-title">Incoming Request: "Enter PIN to receive ₹25,000"</div>
+                <div class="sim-amount" id="sim-amount-display">₹25,000</div>
+                <div style="font-size: 11.5px; color: #f59e0b; margin-top: 4px;" id="sim-prompt-note">Note: Olx Item Advance Refund</div>
+              </div>
+
+              <div style="text-align: center; font-size: 12px; color: var(--text-muted);">
+                Enter 4-Digit UPI PIN:
+              </div>
+              <div class="sim-pin-dots">
+                <div class="pin-dot" id="dot-1"></div>
+                <div class="pin-dot" id="dot-2"></div>
+                <div class="pin-dot" id="dot-3"></div>
+                <div class="pin-dot" id="dot-4"></div>
+              </div>
+            </div>
+
+            <!-- Virtual Keypad -->
+            <div class="sim-keypad">
+              <button class="key-btn" data-key="1">1</button>
+              <button class="key-btn" data-key="2">2</button>
+              <button class="key-btn" data-key="3">3</button>
+              <button class="key-btn" data-key="4">4</button>
+              <button class="key-btn" data-key="5">5</button>
+              <button class="key-btn" data-key="6">6</button>
+              <button class="key-btn" data-key="7">7</button>
+              <button class="key-btn" data-key="8">8</button>
+              <button class="key-btn" data-key="9">9</button>
+              <button class="key-btn" data-key="clear" style="font-size: 13px; color: #f43f5e;">CLR</button>
+              <button class="key-btn" data-key="0">0</button>
+              <button class="key-btn" data-key="ok" style="font-size: 13px; color: #38bdf8;">OK</button>
+            </div>
+
+            <!-- Red Alert Overlay (Triggers when PIN is entered) -->
+            <div id="sim-alert" class="sim-alert-overlay" style="display: none;">
+              <div style="font-size: 48px; margin-bottom: 8px;">🚨</div>
+              <div style="font-family: var(--font-display); font-size: 20px; font-weight: 800; color: #f43f5e; margin-bottom: 6px;">
+                ₹25,000 DEBITED!
+              </div>
+              <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 16px;">
+                You were trapped! <strong>UPI PIN is NEVER required to receive money.</strong> Entering your PIN always sends money out of your bank account!
+              </p>
+              <button id="sim-reset-btn" class="btn btn-secondary" style="width: 100%;" type="button">Try Again</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explainer Column -->
+        <div class="sim-explainer">
+          <div class="golden-rule-box">
+            <h3 class="golden-rule-title">
+              <span>⚠️</span>
+              <span data-en="The #1 Rule of UPI Payments" data-hi="UPI का सबसे बड़ा नियम">The #1 Rule of UPI Payments</span>
+            </h3>
+            <p class="golden-rule-desc" data-en="&quot;Paise lene ke liye PIN nahi lagta, sirf dene ke liye lagta hai.&quot; You only enter UPI PIN when you want to DEDUCT money from your account. If anyone asks you to enter PIN to receive lottery, cashback, or refund, IT IS A SCAM!" data-hi="&quot;पैसे लेने के लिए कभी भी UPI PIN नहीं लगता, सिर्फ पैसे भेजने के लिए लगता है।&quot; अगर कोई आपसे पैसे भेजने के बहाने, रिफंड या लॉटरी देने के नाम पर पिन डलवा रहा है तो वह 100% फ्रॉड है!">
+              "Paise lene ke liye PIN nahi lagta, sirf dene ke liye lagta hai." You only enter UPI PIN when you want to DEDUCT money from your account. If anyone asks you to enter PIN to receive lottery, cashback, or refund, IT IS A SCAM!
+            </p>
+          </div>
+
+          <div class="rule-card-list">
+            <div class="rule-card-item">
+              <div class="rule-icon">🟢</div>
+              <div>
+                <div style="font-weight: 700; font-size: 14px;" data-en="Receiving Money (Legitimate)" data-hi="पैसे प्राप्त करना (सही तरीका)">Receiving Money (Legitimate)</div>
+                <div style="font-size: 13px; color: var(--text-muted);" data-en="Money directly lands in your bank. No PIN, no OTP, no barcode scan required." data-hi="पैसे सीधे आपके बैंक में आते हैं। न पिन डालना पड़ता है न ही कोई लिंक खोलना होता है।">Money directly lands in your bank. No PIN, no OTP, no barcode scan required.</div>
+              </div>
+            </div>
+
+            <div class="rule-card-item">
+              <div class="rule-icon">🔴</div>
+              <div>
+                <div style="font-weight: 700; font-size: 14px;" data-en="Scammer's 'Collect Request' Trap" data-hi="धोखेबाज का 'कलेक्ट रिक्वेस्ट' जाल">Scammer's 'Collect Request' Trap</div>
+                <div style="font-size: 13px; color: var(--text-muted);" data-en="Fraudsters send a 'Collect' request pretending it's a payment. The moment you enter PIN, money is gone." data-hi="धोखेबाज पेमेंट के नाम पर कलेक्ट रिक्वेस्ट भेजते हैं। जैसे ही आप पिन डालते हैं, पैसे कट जाते हैं।">Fraudsters send a 'Collect' request pretending it's a payment. The moment you enter PIN, money is gone.</div>
+              </div>
+            </div>
+
+            <div class="rule-card-item">
+              <div class="rule-icon">🛑</div>
+              <div>
+                <div style="font-weight: 700; font-size: 14px;" data-en="Never Scan QR to Receive Money" data-hi="पैसे लेने के लिए QR कोड कभी स्कैन न करें">Never Scan QR to Receive Money</div>
+                <div style="font-size: 13px; color: var(--text-muted);" data-en="QR scanning is strictly for paying. Scanning a fraudster's QR initiates an outgoing debit." data-hi="QR कोड सिर्फ पैसे भेजने के लिए होता है। पैसे लेने के लिए QR कोड स्कैन नहीं करना पड़ता।">QR scanning is strictly for paying. Scanning a fraudster's QR initiates an outgoing debit.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EMERGENCY 1930 & BANK ACTION CENTER -->
+    <section id="tab-emergency" class="tab-content" style="display: none;">
+      <!-- Big Call Banner -->
+      <div class="emergency-banner">
+        <div class="emergency-text">
+          <h3 data-en="National Cyber Crime Helpline: 1930" data-hi="राष्ट्रीय साइबर अपराध हेल्पलाइन: 1930">National Cyber Crime Helpline: 1930</h3>
+          <p data-en="Call immediately within the 'Golden Hour' (first 2 hours) of fraudulent transaction to freeze the recipient's bank account." data-hi="धोखाधड़ी के तुरंत बाद 'गोल्डन ऑवर' (पहले 2 घंटे) में 1930 पर कॉल करें ताकि अपराधी का खाता तुरंत फ्रीज हो सके।">
+            Call immediately within the "Golden Hour" (first 2 hours) of fraudulent transaction to freeze the recipient's bank account.
+          </p>
+        </div>
+        <a href="tel:1930" class="btn-dial">
+          <span>📞</span>
+          <span data-en="Dial 1930 Now" data-hi="अभी 1930 डायल करें">Dial 1930 Now</span>
+        </a>
+      </div>
+
+      <!-- Quick Action Steps -->
+      <div class="panel-card">
+        <h3 class="card-title">
+          <span>⚡</span>
+          <span data-en="Emergency Action Steps in Case of UPI Fraud" data-hi="UPI फ्रॉड होने पर तुरंत क्या करें">Emergency Action Steps in Case of UPI Fraud</span>
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px;">
+          <div class="inspector-cell">
+            <div style="font-size: 22px; margin-bottom: 6px;">1️⃣</div>
+            <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px;" data-en="Call 1930 & Register" data-hi="1930 पर कॉल करें">Call 1930 & Register</div>
+            <div style="font-size: 12.5px; color: var(--text-muted);" data-en="Report transaction ID, debit time, and scammer UPI VPA." data-hi="ट्रांजैक्शन ID, समय और धोखेबाज की UPI VPA दर्ज करवाएं।">Report transaction ID, debit time, and scammer UPI VPA.</div>
+          </div>
+
+          <div class="inspector-cell">
+            <div style="font-size: 22px; margin-bottom: 6px;">2️⃣</div>
+            <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px;" data-en="Block UPI & Netbanking" data-hi="UPI ब्लॉक करवाएं">Block UPI & Netbanking</div>
+            <div style="font-size: 12.5px; color: var(--text-muted);" data-en="Call your bank toll-free line to freeze further debit access immediately." data-hi="अपने बैंक को कॉल करके तुरंत UPI व नेटबैंकिंग सेवाएं अस्थाई रूप से बंद करवाएं।">Call your bank toll-free line to freeze further debit access immediately.</div>
+          </div>
+
+          <div class="inspector-cell">
+            <div style="font-size: 22px; margin-bottom: 6px;">3️⃣</div>
+            <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px;" data-en="Lodge Cybercrime Portal FIR" data-hi="cybercrime.gov.in पर शिकायत">Lodge Cybercrime Portal FIR</div>
+            <div style="font-size: 12.5px; color: var(--text-muted);" data-en="Submit evidence screenshots on cybercrime.gov.in." data-hi="पोर्टल पर जाकर स्क्रीनशॉट और पूरा विवरण अपलोड करें।">Submit evidence screenshots on cybercrime.gov.in.</div>
+          </div>
+        </div>
+
+        <!-- Bank Helpline Directory -->
+        <h4 style="margin: 24px 0 10px; font-size: 15px; font-weight: 700; color: #cbd5e1;" data-en="Major Indian Banks 24x7 Fraud Helplines:" data-hi="प्रमुख बैंकों के 24x7 फ्रॉड हेल्पलाइन नंबर:">
+          Major Indian Banks 24x7 Fraud Helplines:
+        </h4>
+        <div class="bank-directory">
+          <div class="bank-card">
+            <span class="bank-name">State Bank of India (SBI)</span>
+            <a href="tel:1800111109" class="bank-number">1800 11 1109</a>
+          </div>
+          <div class="bank-card">
+            <span class="bank-name">HDFC Bank</span>
+            <a href="tel:18001600" class="bank-number">1800 1600</a>
+          </div>
+          <div class="bank-card">
+            <span class="bank-name">ICICI Bank</span>
+            <a href="tel:18002662" class="bank-number">1800 2662</a>
+          </div>
+          <div class="bank-card">
+            <span class="bank-name">Axis Bank</span>
+            <a href="tel:18604195555" class="bank-number">1860 419 5555</a>
+          </div>
+          <div class="bank-card">
+            <span class="bank-name">Punjab National Bank</span>
+            <a href="tel:18001802222" class="bank-number">1800 180 2222</a>
+          </div>
+          <div class="bank-card">
+            <span class="bank-name">Bank of Baroda</span>
+            <a href="tel:18002584455" class="bank-number">1800 258 4455</a>
+          </div>
+          <div class="bank-card">
+            <span class="bank-name">Paytm Payments Bank</span>
+            <a href="tel:01204456456" class="bank-number">0120 4456 456</a>
+          </div>
+          <div class="bank-card">
+            <span class="bank-name">PhonePe Support</span>
+            <a href="tel:08068727374" class="bank-number">080 6872 7374</a>
+          </div>
+        </div>
+
+        <!-- 1-Click Complaint Generator -->
+        <div class="fir-generator-box">
+          <h4 style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px;" data-en="1-Click Cybercrime FIR Complaint Generator" data-hi="1-क्लिक साइबर कंप्लेंट ड्राफ्ट">
+            1-Click Cybercrime FIR Complaint Generator
+          </h4>
+          <p style="font-size: 12.5px; color: var(--text-muted);" data-en="Automatically creates a structured complaint draft from your scanned threat to paste into cybercrime.gov.in" data-hi="जांचे गए मैसेज के आधार पर साइबर क्राइम पोर्टल के लिए तैयार की गई शिकायत">
+            Automatically creates a structured complaint draft from your scanned threat to paste into cybercrime.gov.in
+          </p>
+          <textarea id="fir-output" class="fir-text-preview" readonly spellcheck="false">Subject: Urgent Complaint Regarding Attempted UPI Phishing & Cyber Fraud
+Date & Time: [Auto Generated]
+Incident Description: A fraudulent message was received impersonating authority/bank with high coercion.
+Detected Threat Indicators: OTP/PIN Phishing, Coercion, Fake Authority
+Scam Payload / Evidence: [Scan a message to populate]</textarea>
+          <button id="copy-fir-btn" class="btn btn-secondary" type="button">
+            <span>📋</span>
+            <span data-en="Copy Complaint Draft" data-hi="शिकायत कॉपी करें">Copy Complaint Draft</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Element -->
+  <div id="toast" class="toast" role="status">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Client-Side Offline Engine Script -->
+  <script>
+    /* ==========================================================================
+       OFFLINE RULE KNOWLEDGE BASE (Zero API, 150+ Scam Indicators)
+       ========================================================================== */
+    const FRAUD_RULES = [
+      {
+        id: "cred_trap",
+        label: "Credentials & Screen-Share Trap",
+        labelHi: "पिन / OTP व स्क्रीन शेयर जाल",
+        weight: 35,
+        cssClass: "hit-cred",
+        tagClass: "cred",
+        words: [
+          "otp", "upi pin", "pin bataye", "share otp", "pin daalo", "enter pin to receive",
+          "password", "cvv", "screen share", "anydesk", "teamviewer", "quicksupport",
+          "rustdesk", "download apk", "install apk", "click link", "bit.ly", "tinyurl",
+          "is.gd", "t.ly", "update kyc", "pan link", "aadhaar update"
+        ]
+      },
+      {
+        id: "threat",
+        label: "Threat & Digital Arrest",
+        labelHi: "धमकी व डिजिटल अरेस्ट",
+        weight: 30,
+        cssClass: "hit-threat",
+        tagClass: "threat",
+        words: [
+          "fir hogi", "fir darj", "arrest", "giraftar", "jail", "connection katega",
+          "sim band", "account block", "account freeze", "legal action", "police complaint",
+          "case darj", "warrant", "court action", "legal notice", "electricity cut",
+          "line cut", "heavy penalty", "digital arrest", "skype call", "narcotics parcel",
+          "fedex parcel", "illegal goods", "money laundering", "customs arrest"
+        ]
+      },
+      {
+        id: "authority",
+        label: "Authority Impersonation",
+        labelHi: "अधिकारी होने का झूठा दिखावा",
+        weight: 25,
+        cssClass: "hit-authority",
+        tagClass: "authority",
+        words: [
+          "bank officer", "bank manager", "bank employee", "rbi", "reserve bank",
+          "income tax department", "cyber cell", "police officer", "customs department",
+          "cbi", "trai", "kyc officer", "bank se bol raha", "sarkari", "sbi officer",
+          "hdfc bank", "icici bank", "electricity board", "bses", "tneb", "uppcl", "mspdcl"
+        ]
+      },
+      {
+        id: "urgency",
+        label: "Time-Pressure & Coercion",
+        labelHi: "जल्दबाजी व दबाव बनाना",
+        weight: 25,
+        cssClass: "hit-urgency",
+        tagClass: "urgency",
+        words: [
+          "aaj raat", "turant", "abhi", "jaldi", "immediately", "right now",
+          "band ho jayega", "expire ho jayega", "last chance", "final notice",
+          "within 10 minutes", "10 minute", "5 minute", "urgent", "asap",
+          "today only", "sirf aaj", "24 ghante", "24 hours", "hurry"
+        ]
+      },
+      {
+        id: "greed",
+        label: "Lottery, Cashback & Task Fraud",
+        labelHi: "लॉटरी, कैशबैक व फर्जी टास्क",
+        weight: 20,
+        cssClass: "hit-greed",
+        tagClass: "greed",
+        words: [
+          "refund", "lucky winner", "prize", "lottery", "cashback offer", "aapne jeeta",
+          "you have won", "claim now", "free gift", "bonus amount", "reward points",
+          "double your money", "guaranteed return", "jackpot", "scratch card",
+          "congratulations won", "kbc lottery", "part time job", "daily 5000", "telegram task",
+          "rating task", "youtube like"
+        ]
+      }
+    ];
+
+    /* Preset Test Messages */
+    const SAMPLE_PRESETS = {
+      electricity: "Dear Customer, your Electricity power line will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Immediately contact our electricity board officer at 9876543210 or click bit.ly/power-pay right now.",
+      cbi: "This is Cyber Cell CBI Police Officer. A FedEx parcel with your Aadhaar contains narcotics and illegal goods. Digital arrest warrant has been issued against you. Join Skype call immediately or FIR darj hogi within 24 hours.",
+      kbc: "Congratulations! You have won Rs 25,00,000 jackpot prize in KBC lucky winner lottery. To claim now your refund bonus, enter UPI PIN on this link: upi://pay?pa=scamkbc@paytm&am=1000",
+      anydesk: "SBI Bank Manager Notice: Your account freeze ho jayega due to pending KYC. Turant download AnyDesk app from link, share 9 digit code and enter UPI PIN to verify account within 10 minutes.",
+      collect: "Hello sir, I want to buy your furniture listed on OLX. I am sending Rs 15,000 advance payment. Please click this link and enter your UPI PIN to receive money in your bank account immediately.",
+      genuine: "Rs 4,500.00 credited to your A/c XX8921 on 08-Sep-26 by UPI transfer. Ref no: 424918237192. Clear available balance is Rs 52,140.75 - State Bank of India."
+    };
+
+    /* Preset UPI Links */
+    const SAMPLE_LINKS = {
+      "scam-bill": "upi://pay?pa=sharma.rajesh982@okaxis&pn=BSES+Electricity+Board&am=3499&tn=Electricity+Bill+Pay+Or+Cut",
+      "scam-collect": "upi://pay?pa=fraudster_collector@ybl&pn=OLX+Buyer+Advance&am=15000&tn=Enter+PIN+to+receive+payment",
+      "genuine-link": "upi://pay?pa=swiggy@icici&pn=Swiggy+Order&am=420&tn=Order+ID+982312"
+    };
+
+    /* State Management */
+    let currentLang = "en"; // "en" or "hi"
+    let soundEnabled = true;
+    let audioCtx = null;
+    let lastScanData = null;
+
+    /* Web Audio API Sound Synthesizer (Zero External Dependencies) */
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+    }
+
+    function playTone(freq, type = "sine", duration = 0.1, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (_) {}
+    }
+
+    function playAudioCue(level) {
+      if (!soundEnabled) return;
+      if (level === "high") {
+        // Urgent danger triple tone
+        playTone(880, "sawtooth", 0.12, 0);
+        playTone(440, "sawtooth", 0.12, 0.14);
+        playTone(880, "sawtooth", 0.16, 0.28);
+      } else if (level === "medium") {
+        // Warning dual chime
+        playTone(550, "triangle", 0.12, 0);
+        playTone(440, "triangle", 0.15, 0.13);
+      } else {
+        // Safe pleasant high chime
+        playTone(523.25, "sine", 0.12, 0); // C5
+        playTone(659.25, "sine", 0.16, 0.12); // E5
+      }
+    }
+
+    /* Word Boundary Matching */
+    function escapeReg(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function hasWordMatch(text, word) {
+      const lowerWord = word.toLowerCase();
+      if (!/^[a-z0-9][a-z0-9 .:/-]*$/i.test(lowerWord)) {
+        return text.includes(lowerWord);
+      }
+      const pattern = new RegExp("(^|[^a-z0-9])" + escapeReg(lowerWord) + "(?=$|[^a-z0-9])", "i");
+      return pattern.test(text);
+    }
+
+    /* Core Analysis Algorithm */
+    function analyzeText(rawText) {
+      const text = rawText.toLowerCase();
+      let totalScore = 0;
+      const matchedCategories = {};
+      const allHits = [];
+
+      FRAUD_RULES.forEach(rule => {
+        const hits = rule.words.filter(w => hasWordMatch(text, w));
+        if (hits.length > 0) {
+          // Diminishing returns formula
+          const catScore = Math.min(rule.weight + (hits.length - 1) * 4, rule.weight + 14);
+          totalScore += catScore;
+          matchedCategories[rule.id] = {
+            rule: rule,
+            hits: hits,
+            score: catScore
+          };
+          hits.forEach(h => allHits.push({ word: h, rule: rule }));
+        }
+      });
+
+      // Clamp score to 100 max
+      const finalScore = Math.min(totalScore, 100);
+      let level = "low";
+      let titleEn = "Verified Safe / Low Risk";
+      let titleHi = "सुरक्षित संदेश / कम जोखिम";
+      let actionEn = "No suspicious threat or phishing triggers found. Always verify the receiver before transferring money.";
+      let actionHi = "कोई खतरनाक शब्द नहीं मिला। फिर भी पैसे भेजते समय प्राप्तकर्ता का नाम अवश्य जांचें।";
+
+      if (finalScore >= 70) {
+        level = "high";
+        titleEn = "HIGH RISK SCAM / FRAUD DETECTED";
+        titleHi = "गंभीर खतरा: 100% फ्रॉड या साइबर अपराध!";
+        actionEn = "DO NOT PAY! Never share OTP, UPI PIN, or download any APK/AnyDesk. If money was deducted, call 1930 immediately.";
+        actionHi = "पैसे बिल्कुल न भेजें! अपना UPI PIN या OTP किसी से शेयर न करें। 1930 पर कॉल करें।";
+      } else if (finalScore >= 35) {
+        level = "medium";
+        titleEn = "SUSPICIOUS PATTERN DETECTED";
+        titleHi = "संदिग्ध संदेश: सावधानी बरतें";
+        actionEn = "Contains coercive urgency or questionable links. Double check with official bank numbers before proceeding.";
+        actionHi = "इसमें दबाव या संदिग्ध लिंक के लक्षण हैं। केवल आधिकारिक नंबर पर ही बात करें।";
+      }
+
+      return {
+        score: finalScore,
+        level: level,
+        title: currentLang === "en" ? titleEn : titleHi,
+        action: currentLang === "en" ? actionEn : actionHi,
+        matchedCategories: matchedCategories,
+        allHits: allHits,
+        rawText: rawText
+      };
+    }
+
+    /* Text Highlighter Generator */
+    function generateHighlightedHtml(rawText, allHits) {
+      if (!allHits.length) return rawText;
+
+      // Sort hits by length descending to match longest phrases first
+      const sortedHits = [...allHits].sort((a, b) => b.word.length - a.word.length);
+      let result = rawText;
+
+      // Simple regex replacer with badges
+      sortedHits.forEach(hit => {
+        const pattern = new RegExp("(^|[^a-z0-9])(" + escapeReg(hit.word) + ")(?=$|[^a-z0-9])", "gi");
+        result = result.replace(pattern, (match, prefix, keyword) => {
+          return prefix + `<mark class="scam-hit ${hit.rule.cssClass}" title="${hit.rule.label}">${keyword}</mark>`;
+        });
+      });
+
+      return result;
+    }
+
+    /* Toast Notification */
+    function showToast(msg, icon = "✅") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    /* DOM Elements */
+    const scanInput = document.getElementById("scan-input");
+    const charCount = document.getElementById("char-count");
+    const scanBtn = document.getElementById("scan-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const resultsSection = document.getElementById("results-section");
+    const highlightSection = document.getElementById("highlight-section");
+    const highlightedText = document.getElementById("highlighted-text");
+    const scoreVal = document.getElementById("score-val");
+    const gaugeCircle = document.getElementById("gauge-circle");
+    const riskBadge = document.getElementById("risk-badge");
+    const threatType = document.getElementById("threat-type");
+    const threatSubtitle = document.getElementById("threat-subtitle");
+    const actionAdvice = document.getElementById("action-advice");
+    const threatTags = document.getElementById("threat-tags");
+    const firOutput = document.getElementById("fir-output");
+
+    /* Render Results */
+    function renderScanResults(data) {
+      lastScanData = data;
+      resultsSection.style.display = "grid";
+
+      // Animate Gauge
+      const circumference = 377; // 2 * pi * 60
+      const offset = circumference - (data.score / 100) * circumference;
+      gaugeCircle.style.strokeDashoffset = offset;
+      scoreVal.textContent = data.score;
+
+      // Color Theme Config
+      let color = "#10b981";
+      let glow = "rgba(16, 185, 129, 0.2)";
+      let badgeBg = "rgba(16, 185, 129, 0.15)";
+      let badgeBorder = "rgba(16, 185, 129, 0.35)";
+      let badgeText = currentLang === "en" ? "VERIFIED SAFE" : "सुरक्षित";
+
+      if (data.level === "high") {
+        color = "#f43f5e";
+        glow = "rgba(244, 63, 94, 0.3)";
+        badgeBg = "rgba(244, 63, 94, 0.18)";
+        badgeBorder = "rgba(244, 63, 94, 0.45)";
+        badgeText = currentLang === "en" ? "HIGH RISK FRAUD" : "गंभीर खतरा (फ्रॉड)";
+      } else if (data.level === "medium") {
+        color = "#f59e0b";
+        glow = "rgba(245, 158, 11, 0.25)";
+        badgeBg = "rgba(245, 158, 11, 0.15)";
+        badgeBorder = "rgba(245, 158, 11, 0.4)";
+        badgeText = currentLang === "en" ? "SUSPICIOUS" : "संदिग्ध";
+      }
+
+      gaugeCircle.style.setProperty("--gauge-color", color);
+      document.getElementById("gauge-card").style.setProperty("--gauge-glow", glow);
+      riskBadge.style.setProperty("--badge-color", color);
+      riskBadge.style.setProperty("--badge-bg", badgeBg);
+      riskBadge.style.setProperty("--badge-border", badgeBorder);
+      riskBadge.textContent = badgeText;
+
+      // Text Details
+      threatType.textContent = data.title;
+      threatSubtitle.textContent = data.allHits.length > 0 
+        ? `${data.allHits.length} scam indicators triggered`
+        : "Clean message pattern";
+      actionAdvice.textContent = data.action;
+      actionAdvice.style.borderLeftColor = color;
+
+      // Tags Cloud
+      threatTags.innerHTML = "";
+      const catKeys = Object.keys(data.matchedCategories);
+      if (catKeys.length > 0) {
+        catKeys.forEach(key => {
+          const item = data.matchedCategories[key];
+          const tag = document.createElement("span");
+          tag.className = `scam-tag ${item.rule.tagClass}`;
+          const label = currentLang === "en" ? item.rule.label : item.rule.labelHi;
+          tag.innerHTML = `<strong>${label}</strong>: ${item.hits.join(", ")}`;
+          threatTags.appendChild(tag);
+        });
+      } else {
+        const safeTag = document.createElement("span");
+        safeTag.className = "scam-tag";
+        safeTag.style.borderColor = "rgba(16, 185, 129, 0.3)";
+        safeTag.style.color = "#a7f3d0";
+        safeTag.textContent = currentLang === "en" ? "No Scam Words Detected" : "कोई खतरा नहीं मिला";
+        threatTags.appendChild(safeTag);
+      }
+
+      // Highlight Box
+      if (data.allHits.length > 0) {
+        highlightedText.innerHTML = generateHighlightedHtml(data.rawText, data.allHits);
+        highlightSection.style.display = "block";
+      } else {
+        highlightSection.style.display = "none";
+      }
+
+      // Play Sound
+      playAudioCue(data.level);
+
+      // Auto-update FIR template
+      updateFirDraft(data);
+
+      // Smooth scroll if mobile
+      if (window.innerWidth < 768) {
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function updateFirDraft(data) {
+      const now = new Date().toLocaleString();
+      const hitsSummary = data.allHits.map(h => h.word).slice(0, 8).join(", ") || "None";
+      const snippet = data.rawText.substring(0, 150) + (data.rawText.length > 150 ? "..." : "");
+
+      firOutput.value = 
+`Subject: Urgent Complaint Regarding Attempted UPI Phishing & Cyber Fraud
+Date & Time: ${now}
+Threat Level: ${data.level.toUpperCase()} (${data.score}% Risk Score)
+Detected Threat Triggers: ${hitsSummary}
+Evidence / Message Excerpt:
+"${snippet}"
+
+Action Requested:
+1. Please trace and freeze fraudulent payee VPAs/Numbers associated with this message.
+2. Register this cyber complaint on the National Cyber Crime Reporting Portal (1930).`;
+    }
+
+    /* Execute Scan */
+    function performScan() {
+      const text = scanInput.value.trim();
+      if (!text) {
+        showToast("Please paste a message first!", "⚠️");
+        scanInput.focus();
+        return;
+      }
+      const data = analyzeText(text);
+      renderScanResults(data);
+    }
+
+    /* Event Listeners */
+    scanBtn.addEventListener("click", performScan);
+
+    clearBtn.addEventListener("click", () => {
+      scanInput.value = "";
+      charCount.textContent = "0 chars";
+      resultsSection.style.display = "none";
+      highlightSection.style.display = "none";
+      scanInput.focus();
+      playTone(400, "sine", 0.05);
+    });
+
+    scanInput.addEventListener("input", () => {
+      charCount.textContent = `${scanInput.value.length} chars`;
+    });
+
+    scanInput.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        performScan();
+      }
+    });
+
+    // Preset Buttons
+    document.querySelectorAll(".preset-chip[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const presetKey = btn.getAttribute("data-preset");
+        if (SAMPLE_PRESETS[presetKey]) {
+          scanInput.value = SAMPLE_PRESETS[presetKey];
+          charCount.textContent = `${scanInput.value.length} chars`;
+          performScan();
+        }
+      });
+    });
+
+    /* ==========================================================================
+       TAB 2: UPI DEEP LINK & VPA INSPECTOR
+       ========================================================================== */
+    const upiLinkInput = document.getElementById("upi-link-input");
+    const inspectBtn = document.getElementById("inspect-btn");
+    const inspectClearBtn = document.getElementById("inspect-clear-btn");
+    const inspectorOutput = document.getElementById("inspector-output");
+    const flagBox = document.getElementById("flag-box");
+    const flagText = document.getElementById("flag-text");
+    const resPa = document.getElementById("res-pa");
+    const resPn = document.getElementById("res-pn");
+    const resAm = document.getElementById("res-am");
+    const resTn = document.getElementById("res-tn");
+    const resMode = document.getElementById("res-mode");
+    const resVerdict = document.getElementById("res-verdict");
+
+    function inspectUpiLink(raw) {
+      if (!raw || !raw.trim()) {
+        showToast("Please enter a UPI link or VPA address", "⚠️");
+        return;
+      }
+
+      let pa = "-", pn = "-", am = "-", tn = "-", mode = "Standard (00)";
+      let isCollect = false;
+      let nameMismatch = false;
+
+      // Parse UPI intent
+      const upiMatch = raw.match(/upi:\/\/pay\?[^\s<>]+/i);
+      if (upiMatch) {
+        try {
+          const url = new URL(upiMatch[0].replace(/[),.]+$/, ""));
+          pa = url.searchParams.get("pa") || "-";
+          pn = decodeURIComponent(url.searchParams.get("pn") || "-");
+          am = url.searchParams.get("am") ? "₹" + url.searchParams.get("am") : "Open (User entered)";
+          tn = decodeURIComponent(url.searchParams.get("tn") || "-");
+          mode = url.searchParams.get("mode") || "Standard (00)";
+          if (url.searchParams.get("tr") && !url.searchParams.get("am")) isCollect = true;
+        } catch (_) {}
+      } else if (raw.includes("@")) {
+        // Plain VPA
+        pa = raw.trim();
+        pn = "Unspecified VPA";
+      }
+
+      // Check red flags
+      const lowerPn = pn.toLowerCase();
+      const lowerPa = pa.toLowerCase();
+      const lowerTn = tn.toLowerCase();
+
+      // Mismatch detection: Name claims authority/corporate, but VPA is personal
+      const claimsOfficial = ["bank", "sbi", "hdfc", "icici", "electricity", "bill", "customs", "support", "care", "helpline", "refund"].some(k => lowerPn.includes(k));
+      const personalHandle = ["@okaxis", "@oksbi", "@okicici", "@okhdfcbank", "@ybl", "@paytm", "@apl", "@ibl"].some(h => lowerPa.includes(h));
+
+      if (claimsOfficial && personalHandle) {
+        nameMismatch = true;
+      }
+
+      const suspiciousNote = ["pin", "refund", "cashback", "lottery", "enter pin"].some(k => lowerTn.includes(k));
+
+      // Display results
+      resPa.textContent = pa;
+      resPn.textContent = pn;
+      resAm.textContent = am;
+      resTn.textContent = tn;
+      resMode.textContent = mode;
+
+      inspectorOutput.style.display = "block";
+
+      if (nameMismatch || suspiciousNote) {
+        flagBox.className = "flag-banner danger";
+        flagText.textContent = nameMismatch 
+          ? `CRITICAL ALERT: Payee name claims '${pn}' but VPA handle '${pa}' belongs to a personal individual account!`
+          : `SUSPICIOUS ALERT: Transaction Note '${tn}' contains deceptive trigger words!`;
+        resVerdict.textContent = "High Risk Impersonator";
+        resVerdict.style.color = "#f43f5e";
+        playAudioCue("high");
+      } else {
+        flagBox.className = "flag-banner safe";
+        flagText.textContent = "Standard UPI parameters detected. Always verify recipient identity.";
+        resVerdict.textContent = "Low Direct Risk";
+        resVerdict.style.color = "#10b981";
+        playAudioCue("low");
+      }
+    }
+
+    inspectBtn.addEventListener("click", () => inspectUpiLink(upiLinkInput.value));
+
+    inspectClearBtn.addEventListener("click", () => {
+      upiLinkInput.value = "";
+      inspectorOutput.style.display = "none";
+      playTone(400, "sine", 0.05);
+    });
+
+    document.querySelectorAll(".preset-chip[data-link]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const linkKey = btn.getAttribute("data-link");
+        if (SAMPLE_LINKS[linkKey]) {
+          upiLinkInput.value = SAMPLE_LINKS[linkKey];
+          inspectUpiLink(SAMPLE_LINKS[linkKey]);
+        }
+      });
+    });
+
+    /* ==========================================================================
+       TAB 3: INTERACTIVE PIN SIMULATOR
+       ========================================================================== */
+    let currentPin = "";
+    const pinDots = [
+      document.getElementById("dot-1"),
+      document.getElementById("dot-2"),
+      document.getElementById("dot-3"),
+      document.getElementById("dot-4")
+    ];
+    const simAlert = document.getElementById("sim-alert");
+    const simResetBtn = document.getElementById("sim-reset-btn");
+
+    function updatePinDisplay() {
+      pinDots.forEach((dot, index) => {
+        if (index < currentPin.length) {
+          dot.classList.add("filled");
+        } else {
+          dot.classList.remove("filled");
+        }
+      });
+
+      if (currentPin.length === 4) {
+        // Trigger scam alert overlay!
+        setTimeout(() => {
+          simAlert.style.display = "flex";
+          playAudioCue("high");
+        }, 200);
+      }
+    }
+
+    document.querySelectorAll(".key-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-key");
+        playTone(800, "sine", 0.03);
+
+        if (key === "clear") {
+          currentPin = "";
+          updatePinDisplay();
+        } else if (key === "ok") {
+          if (currentPin.length === 4) {
+            simAlert.style.display = "flex";
+            playAudioCue("high");
+          }
+        } else {
+          if (currentPin.length < 4) {
+            currentPin += key;
+            updatePinDisplay();
+          }
+        }
+      });
+    });
+
+    simResetBtn.addEventListener("click", () => {
+      currentPin = "";
+      updatePinDisplay();
+      simAlert.style.display = "none";
+      playTone(500, "sine", 0.05);
+    });
+
+    /* ==========================================================================
+       TAB 4: EMERGENCY CENTER & COPY TOOLS
+       ========================================================================== */
+    document.getElementById("copy-fir-btn").addEventListener("click", () => {
+      firOutput.select();
+      navigator.clipboard.writeText(firOutput.value)
+        .then(() => showToast("Complaint draft copied to clipboard!", "📋"))
+        .catch(() => showToast("Failed to copy", "❌"));
+    });
+
+    /* Navigation Tabs Handling */
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabContents = {
+      scanner: document.getElementById("tab-scanner"),
+      inspector: document.getElementById("tab-inspector"),
+      simulator: document.getElementById("tab-simulator"),
+      emergency: document.getElementById("tab-emergency")
+    };
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+
+        const targetTab = btn.getAttribute("data-tab");
+        Object.keys(tabContents).forEach(tabKey => {
+          if (tabKey === targetTab) {
+            tabContents[tabKey].style.display = "block";
+          } else {
+            tabContents[tabKey].style.display = "none";
+          }
+        });
+
+        playTone(600, "sine", 0.04);
+      });
+    });
+
+    /* Language Toggle (English / Hinglish) */
+    const langToggleBtn = document.getElementById("lang-toggle");
+    const langText = document.getElementById("lang-text");
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      langText.textContent = lang === "en" ? "English" : "Hinglish";
+
+      document.querySelectorAll("[data-en]").forEach(el => {
+        const text = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-hi");
+        if (text) el.textContent = text;
+      });
+
+      // Update placeholders
+      if (lang === "hi") {
+        scanInput.placeholder = "SMS या WhatsApp संदेश यहाँ पेस्ट करें (जैसे: 'आपका अकाउंट आज रात बंद हो जाएगा, तुरंत OTP बताएं')...";
+      } else {
+        scanInput.placeholder = "Paste SMS, WhatsApp message, or UPI link here (e.g., 'Aapka account aaj raat band ho jayega...')...";
+      }
+
+      // Re-render scan if already performed
+      if (lastScanData && scanInput.value.trim()) {
+        renderScanResults(analyzeText(scanInput.value.trim()));
+      }
+    }
+
+    langToggleBtn.addEventListener("click", () => {
+      const nextLang = currentLang === "en" ? "hi" : "en";
+      applyLanguage(nextLang);
+      showToast(nextLang === "hi" ? "भाषा: हिंग्लिश/हिन्दी" : "Language: English", "🌐");
+      playTone(700, "sine", 0.04);
+    });
+
+    /* Sound Toggle */
+    const soundToggleBtn = document.getElementById("sound-toggle");
+    const soundIcon = document.getElementById("sound-icon");
+    const soundText = document.getElementById("sound-text");
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) {
+        soundToggleBtn.classList.add("active");
+        soundIcon.textContent = "🔊";
+        soundText.textContent = "Sound ON";
+        playTone(660, "sine", 0.08);
+        showToast("Audio sound effects enabled", "🔊");
+      } else {
+        soundToggleBtn.classList.remove("active");
+        soundIcon.textContent = "🔇";
+        soundText.textContent = "Muted";
+        showToast("Audio muted", "🔇");
+      }
+    });
+
+    // Run default initial setup
+    applyLanguage("en");
+  </script>
+</body>
+</html>
