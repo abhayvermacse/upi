@@ -1092,8 +1092,8 @@
 
       <div class="header-controls">
         <button id="lang-toggle" class="pill-btn" type="button" title="Switch Language">
-          <span id="lang-flag">🇮🇳</span>
-          <span id="lang-text">Hinglish</span>
+          <span id="lang-flag">🇬🇧</span>
+          <span id="lang-text">English</span>
         </button>
         <button id="sound-toggle" class="pill-btn active" type="button" title="Toggle Sound Feedback">
           <span id="sound-icon">🔊</span>
@@ -1104,19 +1104,19 @@
 
     <!-- Navigation Tabs -->
     <nav class="tab-nav" role="tablist">
-      <button class="tab-btn active" data-tab="scanner" role="tab" aria-selected="true">
+      <button class="tab-btn active" data-tab="scanner" role="tab" aria-selected="true" aria-controls="tab-scanner">
         <span>🛡️</span>
         <span class="tab-label" data-en="Scam Scanner" data-hi="स्कैम स्कैनर">Scam Scanner</span>
       </button>
-      <button class="tab-btn" data-tab="inspector" role="tab" aria-selected="false">
+      <button class="tab-btn" data-tab="inspector" role="tab" aria-selected="false" aria-controls="tab-inspector">
         <span>🔍</span>
         <span class="tab-label" data-en="UPI Link & VPA" data-hi="UPI लिंक जांच">UPI Link & VPA</span>
       </button>
-      <button class="tab-btn" data-tab="simulator" role="tab" aria-selected="false">
+      <button class="tab-btn" data-tab="simulator" role="tab" aria-selected="false" aria-controls="tab-simulator">
         <span>💡</span>
         <span class="tab-label" data-en="PIN Simulator" data-hi="पिन सिमुलेटर">PIN Simulator</span>
       </button>
-      <button class="tab-btn" data-tab="emergency" data-tab-name="emergency" role="tab" aria-selected="false">
+      <button class="tab-btn" data-tab="emergency" role="tab" aria-selected="false" aria-controls="tab-emergency">
         <span>🚨</span>
         <span class="tab-label" data-en="1930 Cyber Cell" data-hi="1930 इमरजेंसी">1930 Cyber Cell</span>
       </button>
@@ -1129,7 +1129,7 @@
           <span>🛡️</span>
           <span data-en="Live Scam Pattern Scanner" data-hi="लाइव धोखाधड़ी स्कैनर">Live Scam Pattern Scanner</span>
         </h2>
-        <p class="card-desc" data-en="Paste any SMS, WhatsApp message, Telegram task, or payment request to analyze for threats, impersonation, or credential traps." data-hi="कोई भी SMS, WhatsApp मैसेज या लिंक यहाँ पेस्ट करें। सिस्टम बिना किसी API के तुरंत 150+ फ्रॉड पैटर्न्स चेक करेगा।">
+        <p class="card-desc" data-en="Paste any SMS, WhatsApp message, Telegram task, or payment request to analyze for threats, impersonation, or credential traps." data-hi="कोई भी SMS, WhatsApp मैसेज या लिंक यहाँ पेस्ट करें। सिस्टम बिना किसी API के तुरंत 115 फ्रॉड पैटर्न्स चेक करेगा।">
           Paste any SMS, WhatsApp message, Telegram task, or payment request to analyze for threats, impersonation, or credential traps.
         </p>
 
@@ -1505,7 +1505,7 @@ Scam Payload / Evidence: [Scan a message to populate]</textarea>
   <!-- Client-Side Offline Engine Script -->
   <script>
     /* ==========================================================================
-       OFFLINE RULE KNOWLEDGE BASE (Zero API, 150+ Scam Indicators)
+       OFFLINE RULE KNOWLEDGE BASE (Zero API, 115 Scam Indicators)
        ========================================================================== */
     const FRAUD_RULES = [
       {
@@ -1518,7 +1518,7 @@ Scam Payload / Evidence: [Scan a message to populate]</textarea>
         words: [
           "otp", "upi pin", "pin bataye", "share otp", "pin daalo", "enter pin to receive",
           "password", "cvv", "screen share", "anydesk", "teamviewer", "quicksupport",
-          "rustdesk", "download apk", "install apk", "click link", "bit.ly", "tinyurl",
+          "rustdesk", "download apk", "install apk", "click link", "click this link", "pin to receive", "bit.ly", "tinyurl",
           "is.gd", "t.ly", "update kyc", "pan link", "aadhaar update"
         ]
       },
@@ -1576,7 +1576,7 @@ Scam Payload / Evidence: [Scan a message to populate]</textarea>
           "refund", "lucky winner", "prize", "lottery", "cashback offer", "aapne jeeta",
           "you have won", "claim now", "free gift", "bonus amount", "reward points",
           "double your money", "guaranteed return", "jackpot", "scratch card",
-          "congratulations won", "kbc lottery", "part time job", "daily 5000", "telegram task",
+          "congratulations won", "kbc lottery", "part time job", "daily 5000", "advance payment", "telegram task",
           "rating task", "youtube like"
         ]
       }
@@ -1679,7 +1679,7 @@ Scam Payload / Evidence: [Scan a message to populate]</textarea>
         const hits = rule.words.filter(w => hasWordMatch(text, w));
         if (hits.length > 0) {
           // Diminishing returns formula
-          const catScore = Math.min(rule.weight + (hits.length - 1) * 4, rule.weight + 14);
+          const catScore = Math.min(rule.weight + Math.min(hits.length - 1, 3) * 4, rule.weight + 12); // same cap as utils/rule_engine.py
           totalScore += catScore;
           matchedCategories[rule.id] = {
             rule: rule,
@@ -1723,23 +1723,41 @@ Scam Payload / Evidence: [Scan a message to populate]</textarea>
       };
     }
 
-    /* Text Highlighter Generator */
+    /* Text Highlighter Generator -- single pass over HTML-escaped text.
+       SECURITY (was: stored/self-XSS + broken markup): the old version ran
+       sequential String.replace() calls on the RAW user message and injected
+       the result with innerHTML, so pasting e.g. <img src=x onerror=alert(1)>
+       executed, and a second keyword could match inside the <mark> tags the
+       first pass had just inserted (nested/broken marks, e.g. "share otp"
+       then "otp"). Now the text is escaped first and all keywords are
+       matched in ONE pass with word boundaries, mirroring utils/rule_engine.py. */
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function generateHighlightedHtml(rawText, allHits) {
-      if (!allHits.length) return rawText;
+      const escaped = escapeHtml(rawText);
+      if (!allHits.length) return escaped;
 
-      // Sort hits by length descending to match longest phrases first
-      const sortedHits = [...allHits].sort((a, b) => b.word.length - a.word.length);
-      let result = rawText;
+      // Longest phrases first so "within 10 minutes" wins over "10 minute".
+      const words = [...new Set(allHits.map(h => h.word))]
+        .sort((a, b) => b.length - a.length);
+      const classByWord = {};
+      allHits.forEach(h => { classByWord[h.word.toLowerCase()] = h.rule; });
 
-      // Simple regex replacer with badges
-      sortedHits.forEach(hit => {
-        const pattern = new RegExp("(^|[^a-z0-9])(" + escapeReg(hit.word) + ")(?=$|[^a-z0-9])", "gi");
-        result = result.replace(pattern, (match, prefix, keyword) => {
-          return prefix + `<mark class="scam-hit ${hit.rule.cssClass}" title="${hit.rule.label}">${keyword}</mark>`;
-        });
+      const pattern = new RegExp(
+        "(^|[^a-z0-9])(" + words.map(escapeReg).join("|") + ")(?=$|[^a-z0-9])", "gi"
+      );
+      return escaped.replace(pattern, (match, prefix, keyword) => {
+        const rule = classByWord[keyword.toLowerCase()];
+        return prefix +
+          `<mark class="scam-hit ${rule.cssClass}" title="${escapeHtml(rule.label)}">${keyword}</mark>`;
       });
-
-      return result;
     }
 
     /* Toast Notification */
@@ -1824,7 +1842,10 @@ Scam Payload / Evidence: [Scan a message to populate]</textarea>
           const tag = document.createElement("span");
           tag.className = `scam-tag ${item.rule.tagClass}`;
           const label = currentLang === "en" ? item.rule.label : item.rule.labelHi;
-          tag.innerHTML = `<strong>${label}</strong>: ${item.hits.join(", ")}`;
+          const strong = document.createElement("strong");
+          strong.textContent = label;
+          tag.appendChild(strong);
+          tag.appendChild(document.createTextNode(`: ${item.hits.join(", ")}`));
           threatTags.appendChild(tag);
         });
       } else {
@@ -1951,17 +1972,30 @@ Action Requested:
       if (upiMatch) {
         try {
           const url = new URL(upiMatch[0].replace(/[),.]+$/, ""));
+          // NOTE: URLSearchParams.get() already percent-decodes (and turns
+          // "+" into a space). The old decodeURIComponent() call on top of
+          // that double-decoded: a display name containing a bare "%"
+          // (e.g. "100% Genuine") threw URIError and blanked every field.
           pa = url.searchParams.get("pa") || "-";
-          pn = decodeURIComponent(url.searchParams.get("pn") || "-");
+          pn = url.searchParams.get("pn") || "-";
           am = url.searchParams.get("am") ? "₹" + url.searchParams.get("am") : "Open (User entered)";
-          tn = decodeURIComponent(url.searchParams.get("tn") || "-");
+          tn = url.searchParams.get("tn") || "-";
           mode = url.searchParams.get("mode") || "Standard (00)";
           if (url.searchParams.get("tr") && !url.searchParams.get("am")) isCollect = true;
         } catch (_) {}
       } else if (raw.includes("@")) {
-        // Plain VPA
-        pa = raw.trim();
+        // Plain VPA -- validate the shape instead of accepting any string
+        // containing "@" (the old code showed "Low Direct Risk" for garbage).
+        const vpa = raw.trim();
+        if (!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(vpa)) {
+          showToast("That doesn't look like a valid UPI ID (e.g. name@okaxis)", "⚠️");
+          return;
+        }
+        pa = vpa;
         pn = "Unspecified VPA";
+      } else {
+        showToast("Paste a upi://pay link or a UPI ID (e.g. name@okaxis)", "⚠️");
+        return;
       }
 
       // Check red flags
@@ -1988,12 +2022,17 @@ Action Requested:
 
       inspectorOutput.style.display = "block";
 
-      if (nameMismatch || suspiciousNote) {
+      if (nameMismatch || suspiciousNote || isCollect) {
         flagBox.className = "flag-banner danger";
-        flagText.textContent = nameMismatch 
+        // isCollect was computed but never used (dead flag): a link with a
+        // transaction reference and no fixed amount lets the sender set any
+        // amount, and any PIN entry sends money -- never receives it.
+        flagText.textContent = nameMismatch
           ? `CRITICAL ALERT: Payee name claims '${pn}' but VPA handle '${pa}' belongs to a personal individual account!`
+          : isCollect
+          ? `SUSPICIOUS ALERT: This link has a transaction reference but no fixed amount -- and entering your UPI PIN would SEND money, never receive it!`
           : `SUSPICIOUS ALERT: Transaction Note '${tn}' contains deceptive trigger words!`;
-        resVerdict.textContent = "High Risk Impersonator";
+        resVerdict.textContent = nameMismatch ? "High Risk Impersonator" : "Suspicious -- Verify Before Paying";
         resVerdict.style.color = "#f43f5e";
         playAudioCue("high");
       } else {
@@ -2131,6 +2170,7 @@ Action Requested:
     function applyLanguage(lang) {
       currentLang = lang;
       langText.textContent = lang === "en" ? "English" : "Hinglish";
+      document.getElementById("lang-flag").textContent = lang === "en" ? "🇬🇧" : "🇮🇳";
 
       document.querySelectorAll("[data-en]").forEach(el => {
         const text = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-hi");
