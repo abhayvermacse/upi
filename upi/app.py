@@ -68,7 +68,10 @@ if upi_details:
     columns = st.columns(len(upi_details))
     for column, (label, value) in zip(columns, upi_details.items()):
         column.caption(label)
-        column.write(f"₹{value}" if label == "Amount" else value)
+        # st.text() renders plain text: payee name / note come from the link
+        # itself, and st.write() would render them as Markdown -- a crafted
+        # link could inject a clickable link or formatting (e.g. pn=[x](https://evil)).
+        column.text(f"₹{value}" if label == "Amount" else value)
 
 if st.button("Check message", type="primary", use_container_width=True):
     if not message.strip():
