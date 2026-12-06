@@ -27,7 +27,11 @@ RULE_CATEGORIES = {
             "police officer", "customs department", "cbi",
             "trai", "kyc officer", "bank se bol raha", "sarkari",
             "sbi officer", "hdfc bank", "icici bank", "electricity board"
-        ],
+        ,
+            "bses",
+            "tneb",
+            "uppcl",
+            "mspdcl"],
     },
     "threat": {
         "label": "Threat & Intimidation",
@@ -38,7 +42,14 @@ RULE_CATEGORIES = {
             "legal action", "police complaint", "case darj", "warrant",
             "court action", "legal notice", "electricity cut", "line cut",
             "heavy penalty"
-        ],
+        ,
+            "digital arrest",
+            "skype call",
+            "narcotics parcel",
+            "fedex parcel",
+            "illegal goods",
+            "money laundering",
+            "customs arrest"],
     },
     "greed": {
         "label": "Lottery & Cashback Trap",
@@ -49,7 +60,14 @@ RULE_CATEGORIES = {
             "bonus amount", "reward points", "double your money",
             "guaranteed return", "jackpot", "scratch card",
             "congratulations won"
-        ],
+        ,
+            "kbc lottery",
+            "part time job",
+            "daily 5000",
+            "telegram task",
+            "rating task",
+            "youtube like",
+            "advance payment"],
     },
     "credentials_trap": {
         "label": "Credentials & Remote Access Trap",
@@ -59,7 +77,15 @@ RULE_CATEGORIES = {
             "enter pin to receive", "password", "cvv",
             "screen share", "anydesk", "teamviewer", "quicksupport",
             "rustdesk", "download apk", "click link", "bit.ly", "tinyurl"
-        ],
+        ,
+            "install apk",
+            "update kyc",
+            "pan link",
+            "aadhaar update",
+            "is.gd",
+            "t.ly",
+            "pin to receive",
+            "click this link"],
     }
 }
 
@@ -110,9 +136,16 @@ def rule_engine_score(message: str):
 
     total_score = min(total_score, 100)
 
-    # Determine dominant scam type
+    # Determine dominant scam type by category score (weight + multi-hit
+    # bonus), not by raw hit count -- one credential-trap hit (weight 35)
+    # outweighs two urgency hits (weight 25 + 4 bonus).
     if matched_categories:
-        dominant_cat = max(matched_categories, key=lambda k: len(matched_categories[k]))
+        category_scores = {
+            cat: RULE_CATEGORIES[cat]["weight"]
+            + min(len(hits) - 1, 3) * 4
+            for cat, hits in matched_categories.items()
+        }
+        dominant_cat = max(category_scores, key=lambda k: category_scores[k])
         dominant_scam_type = SCAM_TYPE_MAPPING.get(dominant_cat, "Suspicious Pattern")
     else:
         dominant_scam_type = "No clear scam pattern"
@@ -120,7 +153,7 @@ def rule_engine_score(message: str):
     # Generate Highlighted HTML text
     highlighted_html = generate_highlighted_text(message, matched_keywords)
 
-    return total_score, matched_categories, list(set(matched_keywords)), dominant_scam_type, highlighted_html
+    return total_score, matched_categories, list(dict.fromkeys(matched_keywords)), dominant_scam_type, highlighted_html
 
 
 def generate_highlighted_text(original_text: str, matched_keywords: list):
@@ -130,9 +163,15 @@ def generate_highlighted_text(original_text: str, matched_keywords: list):
     if not matched_keywords:
         return html.escape(original_text)
 
-    # Sort keywords by length descending to match longer phrases first
+    # Sort keywords by length descending to match longer phrases first.
+    # Word-boundary lookarounds mirror _has_word(): without them "otp"
+    # would be highlighted inside "hotpot". All current keywords start
+    # and end with an alphanumeric character, so the lookarounds are safe.
     sorted_keywords = sorted(matched_keywords, key=len, reverse=True)
-    pattern = re.compile(r'(' + '|'.join(map(re.escape, sorted_keywords)) + r')', re.IGNORECASE)
+    pattern = re.compile(
+        r'(?<![a-z0-9])(' + '|'.join(map(re.escape, sorted_keywords)) + r')(?![a-z0-9])',
+        re.IGNORECASE,
+    )
 
     parts = []
     last_idx = 0
